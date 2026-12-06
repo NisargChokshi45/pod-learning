@@ -1,0 +1,991 @@
+{
+ "module": "MOCK",
+ "title": "Level 2 mock exam",
+ "items": [
+  {
+   "id": "MOCK-01",
+   "module": "M2.2",
+   "difficulty": "stretch",
+   "scenario": "You need a rollback strategy for a schema change on a 2 TB orders table with a 15-minute maintenance window. Claude's single proposal looks reasonable, but you have no idea what else was possible or what it traded away.",
+   "question": "Which follow-up prompt adds the most decision value?",
+   "options": [
+    "Ask for three materially different strategies, then score each against the window and rollback criteria",
+    "Ask it to redo the same proposal at Max effort, so the reasoning behind its choice is deeper and fuller",
+    "Ask it to rate its confidence in the proposal from 1 to 10, and explain any score lower than eight",
+    "Ask it to list every rollback strategy known for relational databases, with pros and cons for each"
+   ],
+   "answer": 0,
+   "explanation": "Generate-then-select: forcing materially different options and scoring them against your stated criteria exposes the trade-offs a single proposal hides, and the selection step is checkable.",
+   "distractors": [
+    null,
+    "More effort deepens one framing. It doesn't make Claude explore the alternatives it never considered.",
+    "Self-rated confidence isn't calibrated, and a score says nothing about the options that were never generated.",
+    "An exhaustive generic list isn't tied to your window or rollback criteria, so you still have no selection."
+   ]
+  },
+  {
+   "id": "MOCK-02",
+   "module": "M2.2",
+   "difficulty": "core",
+   "scenario": "You need migration runbooks for moving 40 microservices to a new cluster. Services have dependencies on each other and a few share a database. A colleague plans to ask for 'the complete migration runbook' in one prompt at Max effort.",
+   "question": "What is the better approach?",
+   "options": [
+    "Run the single prompt at Max effort, then skim the long result for anything that looks missing",
+    "Paste the same prompt into 40 parallel chats, one per service, and merge the outputs afterwards",
+    "Ask for the whole runbook plus a confidence score per step, and only review the low-scoring steps",
+    "Ask for a phased plan with dependencies first, review it, then generate each phase"
+   ],
+   "answer": 3,
+   "explanation": "Plan-then-execute: reviewing the plan before the work catches ordering and dependency errors while they're cheap to fix. The phases then become a chain of smaller, checkable steps.",
+   "distractors": [
+    "One huge output hides ordering mistakes, and skimming won't find dependency errors.",
+    "The services aren't independent. Parallel chats can't see shared databases or ordering, so the merged result conflicts.",
+    "Self-reported confidence isn't calibrated. A fluent step can be wrong with a high score.",
+    null
+   ]
+  },
+  {
+   "id": "MOCK-03",
+   "module": "M2.2",
+   "difficulty": "core",
+   "scenario": "Claude drafts a postmortem from the timeline you pasted. It states the outage began at 14:32 UTC and affected 12,400 users. Neither figure appears in your timeline, and both read naturally.",
+   "question": "Which failure mode is this, and what is the counter?",
+   "options": [
+    "Invented specifics; require every figure to come from the timeline and mark gaps [UNKNOWN]",
+    "Over-confidence; ask it to attach a confidence rating to each figure in the postmortem draft",
+    "Instruction drift; restate the original instructions at the top of each new turn you send",
+    "Verbosity; cap the length of the draft so there is less room for unrequested detail"
+   ],
+   "answer": 0,
+   "explanation": "Plausible numbers and times that aren't in the source are invented specifics. The counter is grounding: figures only from the supplied material, with an explicit placeholder where the material is silent, then a check against the timeline.",
+   "distractors": [
+    null,
+    "A confidence rating sits on top of an invented number; it doesn't remove it or trace it to a source.",
+    "Nothing was forgotten. The model filled a gap with plausible detail, which restating instructions doesn't prevent.",
+    "A shorter draft can still contain an invented figure. Length isn't the mechanism."
+   ]
+  },
+  {
+   "id": "MOCK-04",
+   "module": "M2.3",
+   "difficulty": "core",
+   "scenario": "You must find every indemnity and liability-cap clause across 14 supplier contracts. Together they are far larger than you can usefully put in one chat, and the answer goes into a legal risk register.",
+   "question": "What is the most reliable way to structure the work?",
+   "options": [
+    "Upload all 14 at once in one chat and ask for every clause, so it sees everything together",
+    "Go contract by contract: extract clauses with quotes and pages to a table, then query it",
+    "Ask Research mode to find the clauses, since it is built to handle large volumes of documents",
+    "Ask for a summary of each contract first, then answer the clause question from the summaries"
+   ],
+   "answer": 1,
+   "explanation": "Chunk, extract, then ask: per-contract extraction with verbatim quotes and page numbers keeps each step inside the window and checkable, and the cross-contract question runs on a compact, verified table.",
+   "distractors": [
+    "Past the window's useful size, material gets dropped or skimmed, and you can't tell which clauses were missed.",
+    null,
+    "Research is for web and connected sources. It isn't a method for exhaustive extraction from your own contracts.",
+    "Generic summaries lose the exact clause wording and limits the register needs, so the answer can't be checked."
+   ]
+  },
+  {
+   "id": "MOCK-05",
+   "module": "M2.3",
+   "difficulty": "core",
+   "scenario": "To be safe, an engineer enables Drive, Slack, Gmail and Calendar connectors in every chat. On a code-review question about a pull request, Claude's answer leans on an unrelated Slack thread about a different service.",
+   "question": "What is the best fix?",
+   "options": [
+    "Enable only the connectors the task needs, since their results fill and steer the context",
+    "Keep every connector on, and add 'ignore irrelevant sources' to the end of each prompt you send",
+    "Move the code review into an incognito chat so that the connectors are bypassed automatically",
+    "Ask the workspace owner to remove Slack from the organisation so it cannot pollute any answers"
+   ],
+   "answer": 0,
+   "explanation": "Connector results are part of the context window. Pulling in unrelated material spends budget and distracts the answer, so scope the context to the task.",
+   "distractors": [
+    null,
+    "A blanket 'ignore irrelevant sources' doesn't stop retrieval from filling the window, and Claude can't reliably judge relevance after the fact.",
+    "Incognito controls history and memory, not which connectors run.",
+    "Removing a tool for the whole org to fix one person's context habit is out of proportion and blocks legitimate use."
+   ]
+  },
+  {
+   "id": "MOCK-06",
+   "module": "M2.3",
+   "difficulty": "core",
+   "scenario": "The shared delivery Project's instructions are edited by whoever has an idea. Last week someone removed the 'no delivery-date commitments' line, and a client update promised a date nobody had agreed.",
+   "question": "Which practice would have prevented this?",
+   "options": [
+    "Ask every team member to keep a personal copy of the instructions saved as their own preferences",
+    "Lock the Project so nobody can change it, and handle every new need in individual chats",
+    "Treat the instructions like code, with an owner, a change log and a review before changes land",
+    "Add a weekly reminder for the team to re-read the Project instructions before sending updates"
+   ],
+   "answer": 2,
+   "explanation": "Team instructions are shared context. Versioning, ownership and review stop a single edit from silently changing everyone's output.",
+   "distractors": [
+    "Personal copies split the context and bring back the inconsistency that shared instructions exist to prevent.",
+    "Freezing the instructions pushes rules into ad-hoc chats, where nobody can see them or review them.",
+    null,
+    "Re-reading doesn't catch an unreviewed removal. The change still reaches every output."
+   ]
+  },
+  {
+   "id": "MOCK-07",
+   "module": "M3.2",
+   "difficulty": "core",
+   "scenario": "After a design session you photograph the whiteboard: an architecture sketch with handwritten port numbers, CIDR ranges and service names. Claude turns it into a tidy specification table.",
+   "question": "What must you do before the spec goes to the network team?",
+   "options": [
+    "Nothing further, since a clean table shows that Claude read the photo without any trouble",
+    "Check every number and name against the photo, as vision misreads small handwriting",
+    "Ask Claude in the same chat to confirm its own reading of the photo is completely accurate",
+    "Re-upload the same photo at a lower resolution so the reading is faster and more consistent"
+   ],
+   "answer": 1,
+   "explanation": "Exact values from images are high-risk: small handwriting, digits and CIDR ranges are where vision is approximately right, which means wrong. Verify against the source before anyone acts.",
+   "distractors": [
+    "A tidy format says nothing about whether the digits are correct.",
+    null,
+    "Self-confirmation in the same context repeats the same reading. It isn't independent.",
+    "Lower resolution makes small text harder to read, not easier."
+   ]
+  },
+  {
+   "id": "MOCK-08",
+   "module": "M3.2",
+   "difficulty": "core",
+   "scenario": "Each month the ops director forwards a finished service report, unchanged, as an attachment to the board. Nobody comments on it or edits it after it is sent.",
+   "question": "Which output form fits best?",
+   "options": [
+    "A Claude Doc, so that board members can co-edit it and leave comments in real time",
+    "The reply text pasted straight into the email body, so it renders in any mail client",
+    "An AI-powered artifact, so board members can ask follow-up questions of it directly",
+    "A downloadable PDF or DOCX file, since it is sent on as-is and nobody edits it next"
+   ],
+   "answer": 3,
+   "explanation": "Who edits it next decides the form. Nobody edits a report that is sent unchanged as an attachment, so a fixed file is right.",
+   "distractors": [
+    "Co-editing features solve a problem this report doesn't have, and the board may not have accounts.",
+    "Pasted text loses structure and tables, and isn't the attachment format the board expects.",
+    "AI-powered artifacts run on each viewer's own account, which is unsuitable for board distribution and adds unverified answers.",
+    null
+   ]
+  },
+  {
+   "id": "MOCK-09",
+   "module": "M3.2",
+   "difficulty": "core",
+   "scenario": "Procurement wants a comparison table built from twelve supplier quote PDFs. Each quote has price, payment terms and warranty buried in different sections. The table will drive a purchase decision.",
+   "question": "What should you require from Claude?",
+   "options": [
+    "A short narrative summary of which supplier seems best overall, so the table isn't needed",
+    "Each cell cites its file and page, and you spot-check cells against the PDFs before use",
+    "The table only, without references, since references would make it too wide to read easily",
+    "That it reads all twelve PDFs twice and confirms both readings match before it answers you"
+   ],
+   "answer": 1,
+   "explanation": "Provenance makes multi-file extraction checkable: page references let you verify the cells, and a spot-check against the source before a decision is the minimum.",
+   "distractors": [
+    "A verdict without the evidence can't be checked, and procurement needs the comparison itself.",
+    null,
+    "Without references, every cell has to be re-found by hand, so the output can't be verified.",
+    "Reading twice in the same context doesn't independently verify anything, and you still can't check it."
+   ]
+  },
+  {
+   "id": "MOCK-10",
+   "module": "M3.4",
+   "difficulty": "core",
+   "scenario": "An executive asks whether a shortlisted vendor holds SOC 2 Type II. Claude says yes, citing a 2022 tech-blog article it found by web search.",
+   "question": "What is the right next step before you answer the executive?",
+   "options": [
+    "Answer yes, since Claude searched the web and cited a source the executive can read",
+    "Ask Claude to search again and answer yes if a second blog post says the same thing",
+    "Get the vendor's current report or trust-centre page; an old secondary source isn't proof",
+    "Answer that it is probably true, and let the executive decide whether that is good enough"
+   ],
+   "answer": 2,
+   "explanation": "Search is retrieval, not verification. Compliance status is time-bound and needs a current primary source.",
+   "distractors": [
+    "A cited source isn't a verified one. An old secondary article can be outdated or wrong.",
+    "Two secondary sources can both be stale. The primary source settles it.",
+    null,
+    "Passing on an unchecked claim with a hedge still presents an unverified source as near-fact."
+   ]
+  },
+  {
+   "id": "MOCK-11",
+   "module": "M3.4",
+   "difficulty": "core",
+   "scenario": "The team is enthusiastic about committing to a three-year contract with a new data platform. Everyone agrees it is the right call, and the decision meeting is tomorrow.",
+   "question": "Which technique best surfaces the risks the group is not seeing?",
+   "options": [
+    "A pre-mortem: assume it failed badly in 18 months and list the most likely reasons why",
+    "A balanced pros-and-cons list of the platform, to circulate before the meeting tomorrow",
+    "Three reference customers from the vendor, to confirm the platform works as promised",
+    "A sensitivity table on price and usage growth, to show how the three-year cost could move"
+   ],
+   "answer": 0,
+   "explanation": "A pre-mortem breaks group optimism by making failure the premise. It produces concrete risks for an assumption and risk register.",
+   "distractors": [
+    null,
+    "A pros-and-cons list written inside the group's framing tends to mirror its optimism. It doesn't make failure the premise.",
+    "Vendor-chosen references are selected to be positive, so they confirm the bias rather than test it.",
+    "Sensitivity on cost is useful, but it covers one dimension and won't surface operational, people or lock-in risks."
+   ]
+  },
+  {
+   "id": "MOCK-12",
+   "module": "M3.4",
+   "difficulty": "core",
+   "scenario": "Your research deliverable for a CTO opens with five pages of background. The recommendation appears on page six, and the sources are footnotes with titles but no links.",
+   "question": "How should you restructure it?",
+   "options": [
+    "Keep the order, since background first is how a careful argument is usually built",
+    "Summary first, then an evidence table, open questions and a checkable sources list",
+    "Cut the sources entirely, since the CTO trusts the team and only needs the conclusion",
+    "Move the recommendation to the title and leave the rest of the document unchanged"
+   ],
+   "answer": 1,
+   "explanation": "A decision-ready deliverable leads with the answer and makes its evidence checkable: an evidence table, open questions and sources with links.",
+   "distractors": [
+    "Burying the recommendation wastes the decision-maker's time, and the unlinked sources still can't be checked.",
+    null,
+    "Removing sources presents unchecked material as fact, which is the core failure this module guards against.",
+    "A recommendation in the title doesn't fix the unlinked sources or the missing open questions."
+   ]
+  },
+  {
+   "id": "MOCK-13",
+   "module": "M8.2",
+   "difficulty": "core",
+   "scenario": "Claude drafted release notes that include: 'Fixed CVE-2026-31337 by upgrading libparse to 3.2.1, released last week by the maintainers.' The notes go to customers today.",
+   "question": "Which part needs the most careful verification?",
+   "options": [
+    "The tone of the sentence, since customers may read it as admitting a previous failure",
+    "The CVE ID, version and release claim, checked against the advisory and changelog",
+    "The grammar and punctuation, since release notes reflect on the quality of the product",
+    "The length of the release notes, since customers often skip long security sections"
+   ],
+   "answer": 1,
+   "explanation": "IDs, versions, dates and named references are high-risk content types. They are where fabrication and stale knowledge hide, and they must match the system of record.",
+   "distractors": [
+    "Tone matters, but a wrong CVE or version misleads customers about their exposure.",
+    null,
+    "Grammar errors are cosmetic. A fabricated identifier is a correctness and trust failure.",
+    "Length doesn't affect correctness. The risk is in the specific identifiers."
+   ]
+  },
+  {
+   "id": "MOCK-14",
+   "module": "M8.2",
+   "difficulty": "stretch",
+   "scenario": "You have 45 minutes before a 12-page Claude-drafted migration assessment goes to the client. It contains cost figures, product version numbers, two named client stakeholders and several pages of background prose.",
+   "question": "How do you spend the review time?",
+   "options": [
+    "Fully check the figures, versions and names, and sample the background prose",
+    "Check a random 10% of all sentences, since sampling is the proportional approach",
+    "Ask Claude in the same chat to self-check against a rubric, and send if it passes",
+    "Read the whole draft end to end once for flow, since a careful read catches errors"
+   ],
+   "answer": 0,
+   "explanation": "Proportional verification is risk-tiered, not uniform. It is external, so the high-risk content types (numbers, versions, people) get full checks against sources; low-risk prose can be sampled.",
+   "distractors": [
+    null,
+    "Sampling suits low-risk bulk work. A uniform 10% sample will miss most of the high-risk items in an external deliverable.",
+    "A self-check is a filter, not a guarantee. It can't certify facts the model already believes.",
+    "A read for flow doesn't check numbers or versions against any source, and fluent text hides errors."
+   ]
+  },
+  {
+   "id": "MOCK-15",
+   "module": "M8.2",
+   "difficulty": "core",
+   "scenario": "Claude recommends using a framework's 'useServerCache' API and says the latest major version is 4.2. Your team's dependency file already pins version 5.1, and you can't find that API in the 5.x docs.",
+   "question": "What best explains this, and what should you do?",
+   "options": [
+    "Claude is right and the docs are incomplete, so use the API and see whether it compiles",
+    "Your dependency file is probably wrong, so downgrade to 4.2 to match the recommendation",
+    "Stale knowledge from a training cutoff, so check current docs for version facts",
+    "This is a one-off glitch, so regenerate until the answer mentions version 5.1 correctly"
+   ],
+   "answer": 2,
+   "explanation": "Models have a training cutoff, and versions and APIs change. Version-specific claims need checking against the current docs or the system of record.",
+   "distractors": [
+    "Trying an API that may not exist moves the verification into production code.",
+    "Downgrading to match a possibly stale claim reverses the burden of proof.",
+    null,
+    "Regenerating until you like the answer isn't verification, and an answer that mentions 5.1 can still be wrong."
+   ]
+  },
+  {
+   "id": "MOCK-16",
+   "module": "M3.3",
+   "difficulty": "core",
+   "scenario": "Setting up a client-engagement Project, a delivery lead pastes the full 12-page SOW into the Project instructions, 'so Claude always sees it'. The glossary and org chart go in the same place.",
+   "question": "What is the better design?",
+   "options": [
+    "Keep everything in the instructions, because that guarantees Claude reads all of it",
+    "Put stable rules in the instructions, and reference documents in knowledge",
+    "Put everything in knowledge and leave the instructions empty, so nothing is duplicated",
+    "Paste the SOW into each chat instead, so the newest copy is always the one being used"
+   ],
+   "answer": 1,
+   "explanation": "Instructions are for how Claude should behave: rules, audience and standards. Knowledge is for material it consults. Mixing them bloats the instructions and buries the rules.",
+   "distractors": [
+    "Huge instructions dilute the rules that matter and make the Project hard to maintain.",
+    null,
+    "Empty instructions lose the standing rules (audience, evidence standard) that make outputs consistent.",
+    "Per-chat pasting breaks the shared knowledge base and invites version drift."
+   ]
+  },
+  {
+   "id": "MOCK-17",
+   "module": "M3.3",
+   "difficulty": "core",
+   "scenario": "You want Claude to prepare the agenda for next week's steering committee, so the meeting produces decisions rather than another round of discussion.",
+   "question": "Which input will give the most useful agenda?",
+   "options": [
+    "Last meeting's minutes, open actions with owners, and pending decisions",
+    "The full transcripts of the last three meetings, so that nothing is missed",
+    "The project plan's milestone list, so the agenda follows the schedule",
+    "A request for a standard agenda with fixed time boxes per workstream"
+   ],
+   "answer": 0,
+   "explanation": "An outcome-driven agenda comes from the open state: pending decisions, actions with named owners, and what changed since the last meeting.",
+   "distractors": [
+    null,
+    "Raw transcripts bury the open state in discussion, and the agenda still won't be built around decisions.",
+    "Milestones show the schedule, not which decisions or actions are open right now.",
+    "Fixed time boxes per workstream produce a status round, which is the discussion you want to avoid."
+   ]
+  },
+  {
+   "id": "MOCK-18",
+   "module": "M3.5",
+   "difficulty": "core",
+   "scenario": "You need to show how six services each contribute to total monthly cloud spend over the last twelve months, for a finance review.",
+   "question": "Which chart is most appropriate?",
+   "options": [
+    "Twelve pie charts, one per month, each showing the six services' share of spend",
+    "A stacked bar chart by month with a zero baseline and units labelled on the axis",
+    "A 3D bar chart with a y-axis starting near the smallest monthly total for contrast",
+    "A dual-axis line chart, with the two largest services plotted on separate scales"
+   ],
+   "answer": 1,
+   "explanation": "The question is composition over time. Stacked bars by month show both the total and each part's contribution, and an honest axis keeps the comparison fair.",
+   "distractors": [
+    "Twelve pies make month-to-month comparison almost impossible.",
+    null,
+    "3D distortion and a truncated baseline exaggerate differences, which is dishonest.",
+    "Dual axes invite false visual comparisons and drop four of the six services."
+   ]
+  },
+  {
+   "id": "MOCK-19",
+   "module": "M3.5",
+   "difficulty": "stretch",
+   "scenario": "In a shared forecast workbook, a VLOOKUP returns the wrong customer tier for about 5% of rows. Claude offers to 'fix the formula' across the whole column.",
+   "question": "What is the right way to proceed?",
+   "options": [
+    "Accept the fix across the column, since a formula change is easy to undo later",
+    "Have Claude explain the formula's logic, then test the fix on known rows first",
+    "Replace the formulas with pasted values, so the tiers can no longer change unexpectedly",
+    "Sort the sheet by customer name first, since that usually resolves lookup issues"
+   ],
+   "answer": 1,
+   "explanation": "Formula repair means understanding why it fails (for example an approximate-match flag or a type mismatch), then proving the fix on rows with known answers before changing a shared file.",
+   "distractors": [
+    "Bulk changes to a shared workbook without testing can silently corrupt other rows.",
+    null,
+    "Pasting values hides the bug and breaks the forecast's ability to update.",
+    "Sorting addresses one possible cause by guessing, and the diagnosis is still missing."
+   ]
+  },
+  {
+   "id": "MOCK-20",
+   "module": "M4.2",
+   "difficulty": "core",
+   "scenario": "A team lead wants to publish a 'customer escalation summary' Skill to the organisation library. Its example resource is a real escalation with customer names, emails and contract values.",
+   "question": "What must happen before it is published?",
+   "options": [
+    "Publish it now, since the library review will strip any personal data automatically",
+    "Restrict sharing to the lead's own team, so the personal data stays reasonably contained",
+    "Replace the example with synthetic data, because Skills must not contain personal data",
+    "Add a line to SKILL.md asking users not to copy the customer details from the example"
+   ],
+   "answer": 2,
+   "explanation": "Skills are shared and copied. They must contain no secrets or personal data, so examples should be synthetic.",
+   "distractors": [
+    "Review and scanning are safety nets, not a substitute for the author's responsibility, and they may not catch personal data.",
+    "Narrower sharing still distributes personal data without need.",
+    null,
+    "A polite instruction doesn't remove the data from the files."
+   ]
+  },
+  {
+   "id": "MOCK-21",
+   "module": "M4.2",
+   "difficulty": "core",
+   "scenario": "A defect-report Skill's SKILL.md has grown to 1,200 lines covering every edge case anyone has raised. It now behaves inconsistently and sometimes ignores core steps.",
+   "question": "What should you do?",
+   "options": [
+    "Add a summary of all the rules at the top, so Claude sees the important ones first",
+    "Keep SKILL.md to the core steps and move templates and examples into resources",
+    "Split it into twelve separate Skills with near-identical descriptions for each edge case",
+    "Convert the whole Skill into Project instructions, since those are always loaded"
+   ],
+   "answer": 1,
+   "explanation": "Short Skills stay reliable. Keep the essential steps in SKILL.md and load templates and examples as resources only when needed.",
+   "distractors": [
+    "A summary on top of 1,200 lines adds length. It doesn't remove the dilution.",
+    null,
+    "Near-identical descriptions make triggering ambiguous, so the wrong Skill fires.",
+    "Project instructions don't travel across teams or surfaces, and long instructions dilute the same way."
+   ]
+  },
+  {
+   "id": "MOCK-22",
+   "module": "M1.3",
+   "difficulty": "core",
+   "scenario": "You need a data-migration plan for a client system you don't know well. You aren't sure which details matter: volumes, downtime windows, rollback, compliance.",
+   "question": "What is the most effective way to start?",
+   "options": [
+    "Ask for a full plan straight away and correct it over several follow-up turns in the chat",
+    "Ask Claude to ask you the questions it needs answered before it drafts anything",
+    "Paste every document you have about the client system and ask for the plan",
+    "Ask for three plans of different lengths and choose the one that looks best"
+   ],
+   "answer": 1,
+   "explanation": "When you don't know what matters, have Claude interview you first. Its guesses become your decisions before the draft is built on them.",
+   "distractors": [
+    "Correcting a plan built on wrong guesses means many turns of rework and a polluted context.",
+    null,
+    "Dumping everything doesn't surface what's missing, such as downtime constraints you never wrote down.",
+    "Options built on the same unknown assumptions don't fill the gaps."
+   ]
+  },
+  {
+   "id": "MOCK-23",
+   "module": "M1.3",
+   "difficulty": "stretch",
+   "scenario": "Eight turns into refining a client status update, each Claude draft is closer than the last. The only remaining issue is the tone of one paragraph. A colleague says long chats always degrade and you should start fresh.",
+   "question": "What should you do?",
+   "options": [
+    "Start a fresh chat now and paste the brief again, since chats this long always degrade",
+    "Stay in this chat and ask for a targeted change to that paragraph, naming the tone you want",
+    "Open an incognito chat, so that the earlier drafts stop influencing the next reply you get",
+    "Switch the Style to Formal and regenerate the whole update from the beginning in this chat"
+   ],
+   "answer": 1,
+   "explanation": "Iterate rather than restart while the context is on task and converging. A fresh chat is the fix for polluted or drifting context, not a reflex at a turn count.",
+   "distractors": [
+    "Eight on-task, converging turns aren't degradation. Restarting throws away agreed content for no gain.",
+    null,
+    "Incognito changes history and memory, not the drafts already in the chat. A new chat would lose them anyway.",
+    "Regenerating everything to fix one paragraph risks undoing parts already agreed."
+   ]
+  },
+  {
+   "id": "MOCK-24",
+   "module": "M8.3",
+   "difficulty": "core",
+   "scenario": "A product marketer asks Claude to 'rewrite this section of a competitor's whitepaper in our voice' for the company website, pasting in four pages of the competitor's text.",
+   "question": "What is the right response?",
+   "options": [
+    "Proceed, since rewording the text in your own voice is enough to make it your own content",
+    "Proceed, but credit the competitor in a footnote at the bottom of the web page",
+    "Decline to rework their text, and write original content from your own sources",
+    "Proceed, as long as fewer than half the original sentences remain recognisable"
+   ],
+   "answer": 2,
+   "explanation": "Lightly rewording protected text can still infringe copyright, and there is a brand risk too. Original content from your own material avoids both.",
+   "distractors": [
+    "Rewording doesn't create ownership of someone else's expression.",
+    "Attribution doesn't grant permission to republish derived copyrighted text.",
+    null,
+    "There is no safe percentage threshold. Derivation is the problem."
+   ]
+  },
+  {
+   "id": "MOCK-25",
+   "module": "M8.3",
+   "difficulty": "core",
+   "scenario": "Claude drafted a job advert for a backend engineer role. It includes 'young, energetic team', 'digital native' and 'rockstar who works all hours'.",
+   "question": "What should happen before it is published?",
+   "options": [
+    "Ask Claude to rewrite it in a neutral tone, then publish the version it returns",
+    "Do a bias and inclusive-language review, revise, and get a named owner to sign off",
+    "Replace the three flagged phrases and publish, since those are the only problems",
+    "Publish it, and ask legal to review the wording only if a candidate complains"
+   ],
+   "answer": 1,
+   "explanation": "Generated content needs bias checks. These phrases signal age bias and exclusion, and a named human owns the final wording.",
+   "distractors": [
+    "A rewrite with no human review or owner can keep subtler bias, and nobody is accountable for the wording.",
+    null,
+    "Spotting three phrases isn't a review. The rest of the advert hasn't been checked for the same bias.",
+    "Reacting to complaints means the discriminatory advert has already been published."
+   ]
+  },
+  {
+   "id": "MOCK-E01",
+   "module": "M3.6",
+   "difficulty": "core",
+   "scenario": "Marketing will send a finished one-page product sheet from Claude Design to an external print shop. Nobody will edit it again.",
+   "question": "Which export fits best?",
+   "options": [
+    "A standalone HTML file, so that it opens in any browser the print shop uses",
+    "A PDF, since the recipient prints it as-is and is not expected to edit it",
+    "A .zip of the design source, so the print shop has every layer available",
+    "Google Slides, so the print shop can make last-minute text changes"
+   ],
+   "answer": 1,
+   "explanation": "Choose the export by what the recipient does next. A print shop reproducing a fixed layout needs a PDF.",
+   "distractors": [
+    "HTML rendering varies by browser and isn't a print format.",
+    null,
+    "Source bundles invite edits and need tooling the print shop may not have.",
+    "An editable deck invites unreviewed changes and isn't a print-ready format."
+   ],
+   "elective": true,
+   "block": "DESIGN"
+  },
+  {
+   "id": "MOCK-E02",
+   "module": "M3.6",
+   "difficulty": "core",
+   "scenario": "A prototype's error dialog reads: 'Error 4021: operation failed.' Users in testing didn't know what had happened or what to do next.",
+   "question": "What should the revised microcopy do?",
+   "options": [
+    "Show the error code more prominently, so support can find the cause faster",
+    "Say what happened and what the user can do next, in the product's voice",
+    "Remove the dialog entirely, so users aren't alarmed by any error messages",
+    "Add a link to the full technical log, so curious users can investigate"
+   ],
+   "answer": 1,
+   "explanation": "Good error microcopy explains the problem in plain language and gives the next step, written in the brand voice.",
+   "distractors": [
+    "A code helps support but tells the user nothing.",
+    null,
+    "Hiding errors leaves users stuck without knowing why.",
+    "Raw logs are for engineers and may expose internal details."
+   ],
+   "elective": true,
+   "block": "DESIGN"
+  },
+  {
+   "id": "MOCK-E03",
+   "module": "M3.6",
+   "difficulty": "core",
+   "scenario": "Executives want to try a new checkout flow before engineering commits a sprint to it. Static screens in a slide deck have led to misunderstandings before.",
+   "question": "What is the best approach?",
+   "options": [
+    "Write a detailed text specification of the flow and circulate it widely for written comments",
+    "Build a clickable prototype of the flow and run a stakeholder review before planning",
+    "Start building it in code immediately, since execs can review the real thing later",
+    "Send the executives the static screens again, with arrows added between them"
+   ],
+   "answer": 1,
+   "explanation": "An interactive prototype lets stakeholders experience the flow and give concrete feedback before engineering time is spent.",
+   "distractors": [
+    "Text descriptions of interaction are easy to misread, as the past misunderstandings show.",
+    null,
+    "Building first makes changes expensive and skips the review the brief asked for.",
+    "Arrows on static screens still don't convey interaction, which is the source of past confusion."
+   ],
+   "elective": true,
+   "block": "DESIGN"
+  },
+  {
+   "id": "MOCK-E04",
+   "module": "M3.6",
+   "difficulty": "core",
+   "scenario": "In a review of a signup form, every field uses grey placeholder text as its only label. The placeholder disappears as soon as the user starts typing.",
+   "question": "What is the accessibility issue, and what fix should you request?",
+   "options": [
+    "None; placeholders are a modern pattern and keep the form visually clean",
+    "Contrast only; darken the placeholder text and keep it as the only label",
+    "Missing persistent labels; add visible labels that stay while the user types",
+    "Field size; make the inputs larger so that placeholders are easier to read"
+   ],
+   "answer": 2,
+   "explanation": "Placeholder-only labels vanish on input, which hurts memory, screen-reader users and error recovery. Fields need persistent, programmatically associated labels.",
+   "distractors": [
+    "Visual cleanliness doesn't outweigh users losing the field's purpose.",
+    "Better contrast helps, but the label still disappears.",
+    null,
+    "Larger fields don't solve the disappearing label."
+   ],
+   "elective": true,
+   "block": "DESIGN"
+  },
+  {
+   "id": "MOCK-E05",
+   "module": "M3.6",
+   "difficulty": "core",
+   "scenario": "A designer imports the client's design system, then changes its primary colour and button radius locally 'so this screen pops'. Other teams use the same system.",
+   "question": "What should happen?",
+   "options": [
+    "Keep the local change, since a single screen is allowed to differ from the system",
+    "Raise the change with the design-system owner rather than diverging locally",
+    "Copy the modified tokens into every other team's projects for consistency",
+    "Remove the design system import and style the screen manually from scratch"
+   ],
+   "answer": 1,
+   "explanation": "Design systems have owners. Local divergence breaks consistency and fidelity at handoff, so changes go through the owner.",
+   "distractors": [
+    "Silent local overrides drift from the house style and confuse developers.",
+    null,
+    "Pushing an unapproved change to other teams spreads the divergence.",
+    "Dropping the system loses the reason it was imported: matching house style."
+   ],
+   "elective": true,
+   "block": "DESIGN"
+  },
+  {
+   "id": "MOCK-E06",
+   "module": "M5.1",
+   "difficulty": "core",
+   "scenario": "A story in the backlog reads: 'As a user, I want the reports page to be fast.' Claude was asked to write acceptance criteria and produced: 'Given the page loads, then it is fast.'",
+   "question": "What is the right correction?",
+   "options": [
+    "Keep it, since the criterion matches the wording of the original story",
+    "Make it measurable, such as p95 load under 2 s for an account with 10,000 rows",
+    "Remove the criterion, since performance is a non-functional concern for later",
+    "Change 'fast' to 'very fast' so the expectation is clearer to the developer"
+   ],
+   "answer": 1,
+   "explanation": "Acceptance criteria must be testable. A non-functional requirement needs a measurable threshold and a defined condition.",
+   "distractors": [
+    "Restating vague wording gives a test that can't fail.",
+    null,
+    "Non-functional requirements belong in the criteria. Deferring them hides the real constraint.",
+    "An intensifier is still unmeasurable."
+   ],
+   "elective": true,
+   "block": "D5"
+  },
+  {
+   "id": "MOCK-E07",
+   "module": "M5.2",
+   "difficulty": "stretch",
+   "scenario": "Claude reports that a 600-line LegacyTaxAdapter module is dead code: a repository-wide search finds no references to it. You're about to delete it in a cleanup PR.",
+   "question": "What should you check before deleting it?",
+   "options": [
+    "Nothing more, since a repository-wide search is complete evidence that nothing calls it",
+    "Runtime references a text search misses: reflection, DI config, jobs, and call telemetry",
+    "Ask Claude to repeat the search with a broader pattern, then delete if it still finds none",
+    "Nothing; keep it forever instead, since legacy code may always be used somewhere unseen"
+   ],
+   "answer": 1,
+   "explanation": "'No references found' is an inference from a text search. Legacy code is reached through hidden coupling: reflection, configuration, dependency-injection registration, scheduled jobs or other repositories. Check those and production telemetry before deleting.",
+   "distractors": [
+    "Text search can't see dynamic dispatch, config-driven loading or callers in other repositories.",
+    null,
+    "A broader pattern still searches text in one repository, so it shares the same blind spots.",
+    "Keeping all dead code forever grows the debt. The answer is evidence, then a decision."
+   ],
+   "elective": true,
+   "block": "D5"
+  },
+  {
+   "id": "MOCK-E08",
+   "module": "M5.3",
+   "difficulty": "core",
+   "scenario": "A Node.js service's memory grows steadily until it restarts every few hours. Claude lists three plausible causes: an event-listener leak, an unbounded cache, and large buffered responses.",
+   "question": "What should you do next?",
+   "options": [
+    "Fix all three causes in one change, so that the leak is surely gone after the next deploy",
+    "Take heap snapshots over time and compare them to find what is actually growing",
+    "Increase the container memory limit, so the restarts become less frequent",
+    "Pick the most likely cause from Claude's list and deploy a fix for that one"
+   ],
+   "answer": 1,
+   "explanation": "Profile first. Heap snapshots compared over time show what is growing, which turns hypotheses into evidence before you change code.",
+   "distractors": [
+    "Shotgun fixes change three things blind and won't tell you which mattered.",
+    null,
+    "More memory postpones the symptom and fixes nothing.",
+    "Ranking hypotheses is a start, but deploying on likelihood alone skips the evidence."
+   ],
+   "elective": true,
+   "block": "D5"
+  },
+  {
+   "id": "MOCK-E09",
+   "module": "M5.5",
+   "difficulty": "core",
+   "scenario": "Repository tests run against an in-memory SQLite substitute; production runs PostgreSQL. A query using a Postgres-specific JSONB operator passed every test and then failed in staging.",
+   "question": "What should change in the test strategy?",
+   "options": [
+    "Add more SQLite unit tests that cover the JSONB query path with extra edge cases",
+    "Run repository tests on real PostgreSQL in a test container, with seeded fixtures",
+    "Mock the repository in every test, so the database dialect no longer affects results",
+    "Rely on the staging environment as the integration test for all database queries"
+   ],
+   "answer": 1,
+   "explanation": "Integration tests need the real dependency. A throwaway PostgreSQL container with fixtures tests the actual dialect and operators, while staying fast and repeatable.",
+   "distractors": [
+    "SQLite doesn't implement Postgres JSONB operators, so more tests on the substitute keep testing the wrong engine.",
+    null,
+    "Mocking the repository removes the database from the test entirely, which is where this bug lives.",
+    "Staging finds dialect bugs late and slowly, after the change has merged."
+   ],
+   "elective": true,
+   "block": "D5"
+  },
+  {
+   "id": "MOCK-E10",
+   "module": "M5.5",
+   "difficulty": "stretch",
+   "scenario": "Claude drafts a defect report from a crash screenshot and 2,000 log lines. It states 'Root cause: null session token in AuthMiddleware line 88' and lists reproduction steps that nobody has run.",
+   "question": "How should the report be fixed before filing?",
+   "options": [
+    "File it as written, since a specific root cause makes the report more actionable for developers",
+    "Split observed facts, with log excerpts, from the suspected cause; list only steps run",
+    "Remove the logs and the screenshot, so the report is shorter and quicker for the team to triage",
+    "Ask Claude to reread the logs carefully and raise its confidence in the cause before you file it"
+   ],
+   "answer": 1,
+   "explanation": "A defect report is evidence. Observed behaviour with excerpts, a hypothesis labelled as such, and reproduction steps that were actually executed let developers trust it and confirm the cause.",
+   "distractors": [
+    "An unconfirmed root cause stated as fact sends developers down the wrong path if it's wrong.",
+    null,
+    "The logs and screenshot are the evidence that make the report checkable.",
+    "Rereading in the same context doesn't turn a hypothesis into evidence; running the steps does."
+   ],
+   "elective": true,
+   "block": "D5"
+  },
+  {
+   "id": "MOCK-E11",
+   "module": "M6.2",
+   "difficulty": "core",
+   "scenario": "You run /compact with no instructions in a long Claude Code session. Afterwards, Claude no longer follows the API naming convention you agreed an hour earlier.",
+   "question": "What should you have done?",
+   "options": [
+    "Avoided compaction entirely and let the session run until the context is full",
+    "Compacted with instructions naming what must survive, like decisions and conventions",
+    "Started a new session without any handover, so the context is completely clean",
+    "Raised the effort level so Claude remembers the conventions more reliably"
+   ],
+   "answer": 1,
+   "explanation": "Compaction summarises the history. Instructions tell it what to keep, and durable conventions belong in CLAUDE.md anyway.",
+   "distractors": [
+    "Running until full makes quality drop and triggers auto-compaction anyway.",
+    null,
+    "A clean start without a handover loses the same decisions.",
+    "Effort doesn't restore information the summary dropped."
+   ],
+   "elective": true,
+   "block": "D6"
+  },
+  {
+   "id": "MOCK-E12",
+   "module": "M6.2",
+   "difficulty": "stretch",
+   "scenario": "During a session, Claude ran a database migration against the shared development database and edited three files. The approach turns out to be wrong, so you rewind to the checkpoint before it.",
+   "question": "What state are you in after the rewind?",
+   "options": [
+    "Everything is restored, including the database, since checkpoints capture the whole session",
+    "Files are restored, but the shared database migration needs its own rollback",
+    "Nothing is restored, since any session that ran shell commands disables checkpoints entirely",
+    "The database is restored, but the three edited files need to be reverted by hand from Git"
+   ],
+   "answer": 1,
+   "explanation": "Checkpoints track local file edits, not external side effects. Anything a command did to a database or remote system needs its own rollback.",
+   "distractors": [
+    "Checkpoints don't reach external systems. Assuming they do leaves the database changed.",
+    null,
+    "Checkpoints still work for file edits. Commands don't disable them.",
+    "This is backwards: the file edits are what rewind restores."
+   ],
+   "elective": true,
+   "block": "D6"
+  },
+  {
+   "id": "MOCK-E13",
+   "module": "M6.3",
+   "difficulty": "core",
+   "scenario": "Three worktree branches are ready to merge: a change to the shared logging utility, a feature that depends on the new utility API, and an unrelated documentation fix.",
+   "question": "In what order should you merge them?",
+   "options": [
+    "Feature first, since it is the largest and most valuable of the three changes",
+    "Utility first, then rebase the feature on it, rerun its tests and merge it",
+    "All three at once in one combined pull request, to save on review time",
+    "In the order the sessions finished, so the history matches how work ran"
+   ],
+   "answer": 1,
+   "explanation": "Merge order follows dependencies: land the shared change, rebase what builds on it, and re-verify before merging. The independent doc fix can go any time.",
+   "distractors": [
+    "The feature depends on the new utility, so merging it first breaks the build or merges untested code.",
+    null,
+    "A combined PR hides which change broke what and makes review and rollback harder.",
+    "Finish order says nothing about dependencies, so a dependent change can land before what it needs."
+   ],
+   "elective": true,
+   "block": "D6"
+  },
+  {
+   "id": "MOCK-E14",
+   "module": "M6.3",
+   "difficulty": "stretch",
+   "scenario": "Claude's commit messages on your branch list exactly what changed in each file, for example 'Change timeout from 30 to 45 in client.py'. A reviewer still says the history is not useful.",
+   "question": "What is the commit message missing?",
+   "options": [
+    "Nothing; a precise list of each change per file is what a good commit message holds",
+    "Why the change was made, the problem or constraint, since the diff shows the what",
+    "Only the ticket number, since the tracker holds every detail the reviewer could need",
+    "More detail on each changed line, so reviewers don't need to open the diff at all"
+   ],
+   "answer": 1,
+   "explanation": "The diff records what changed. A commit message earns its place by recording why, which is what a reviewer or a future bisect needs.",
+   "distractors": [
+    "Restating the diff duplicates information git already holds and leaves out the reason.",
+    null,
+    "A bare ticket number breaks when trackers move, and the reason isn't in the history.",
+    "More line-level detail is still 'what', not 'why'."
+   ],
+   "elective": true,
+   "block": "D6"
+  },
+  {
+   "id": "MOCK-E15",
+   "module": "M6.8",
+   "difficulty": "core",
+   "scenario": "Your team is starting a new feature with Claude Code. Following the repository convention, you'll commit intent.md, spec.md and plan.md alongside the code.",
+   "question": "Which should be written first, and what does it hold?",
+   "options": [
+    "plan.md, holding the implementation steps, since Claude needs those to start working",
+    "intent.md, holding what you are trying to achieve and for whom, before anything else",
+    "spec.md, generated after implementation, so it accurately matches the code that shipped",
+    "None of them until the work is done, then all three at once for the PR description"
+   ],
+   "answer": 1,
+   "explanation": "Intent comes first: the goal and the audience. Then the spec (testable statements), then the plan from plan mode. The worklog follows verification.",
+   "distractors": [
+    "A plan without agreed intent and spec optimises the wrong thing.",
+    null,
+    "A spec written after the fact documents what was built, not what was required.",
+    "Written retroactively, they can't guide the work and tend to rationalise it."
+   ],
+   "elective": true,
+   "block": "D6"
+  },
+  {
+   "id": "MOCK-E16",
+   "module": "M7.1",
+   "difficulty": "core",
+   "scenario": "Under load, your service gets 429 and 529 responses from the API. The current code retries immediately in a tight loop, which makes the errors worse.",
+   "question": "What should the retry logic do?",
+   "options": [
+    "Retry immediately but in parallel, so that at least one attempt gets through",
+    "Back off exponentially, honour retry-after when present, and cap the attempts",
+    "Never retry, and return an error to the user straight away on any failure",
+    "Switch to a different model on every failure, so the load is spread around"
+   ],
+   "answer": 1,
+   "explanation": "Rate-limit and overload errors call for backing off: exponential delays, respecting server hints, and a limit on attempts. The official SDKs already do this by default.",
+   "distractors": [
+    "Parallel immediate retries add to the overload that caused the errors.",
+    null,
+    "Transient errors are often recoverable. Failing instantly hurts reliability needlessly.",
+    "Model-hopping changes behaviour and cost unpredictably, and the backoff problem remains."
+   ],
+   "elective": true,
+   "block": "D7"
+  },
+  {
+   "id": "MOCK-E17",
+   "module": "M7.1",
+   "difficulty": "core",
+   "scenario": "To ship an internal prototype quickly, a developer puts the Claude API key in the React front end and calls the API directly from the browser.",
+   "question": "What should change?",
+   "options": [
+    "Nothing, since the tool is internal and only employees will ever load the page",
+    "Call the API from a backend that holds the key; never ship it to a browser",
+    "Obfuscate the key in the JavaScript bundle so it is harder to find in dev tools",
+    "Rotate the key monthly so any leaked copy only works for a few weeks"
+   ],
+   "answer": 1,
+   "explanation": "Anything shipped to a browser is readable. Keys belong on a server, which also gives you a place for auth, logging and cost controls.",
+   "distractors": [
+    "Internal pages still get cached, shared and inspected, so the key leaks.",
+    null,
+    "Obfuscation is trivially reversed.",
+    "Rotation limits the damage but still ships a usable secret to every browser."
+   ],
+   "elective": true,
+   "block": "D7"
+  },
+  {
+   "id": "MOCK-E18",
+   "module": "M7.1",
+   "difficulty": "core",
+   "scenario": "A team prototyped against the OpenAI SDK compatibility layer to compare models quickly. They now plan to launch the client product on it unchanged.",
+   "question": "What is the right advice?",
+   "options": [
+    "Launch on it, since the compatibility layer behaves identically to the native API",
+    "Use the native SDK in production; the compatibility layer is for testing only",
+    "Launch on it, but add a wrapper that retries every failed request three more times",
+    "Keep it, and switch to the native SDK only if a customer reports a problem"
+   ],
+   "answer": 1,
+   "explanation": "The compatibility layer is for evaluation. Production needs the native API's features and support.",
+   "distractors": [
+    "It isn't identical. Several features are missing or behave differently.",
+    null,
+    "Retries don't add missing features or production support.",
+    "Waiting for customer-reported problems makes the customer your test suite."
+   ],
+   "elective": true,
+   "block": "D7"
+  },
+  {
+   "id": "MOCK-E19",
+   "module": "M7.2",
+   "difficulty": "core",
+   "scenario": "An assistant has tools search_orders and search_invoices. Asked 'what did we bill Acme in May?', Claude keeps calling search_orders. Both descriptions just say 'Search tool.'",
+   "question": "What is the most effective fix?",
+   "options": [
+    "Force tool selection in code so that billing questions never reach the model",
+    "Write descriptions saying when to use each tool, what it searches and returns",
+    "Merge both tools into one generic search tool that takes a free-text query",
+    "Remove search_orders until the assistant learns to call search_invoices instead"
+   ],
+   "answer": 1,
+   "explanation": "Tool descriptions are the model's main signal for choosing a tool. Say clearly when to use each one, what it covers and what it returns.",
+   "distractors": [
+    "Hard-coding routing outside the model is brittle and doesn't fix the ambiguous descriptions.",
+    null,
+    "A generic tool moves the ambiguity into its arguments and loses structure.",
+    "Removing a needed tool breaks the order queries."
+   ],
+   "elective": true,
+   "block": "D7"
+  },
+  {
+   "id": "MOCK-E20",
+   "module": "M7.2",
+   "difficulty": "stretch",
+   "scenario": "An invoice extractor uses structured outputs with a strict JSON schema. Every response parses, but in about 2% of invoices the extracted total doesn't equal the sum of the line items.",
+   "question": "What should you add?",
+   "options": [
+    "Nothing, since a strict schema already guarantees that the extracted data is correct",
+    "Business-rule checks in code, such as totals versus line sums, with retry or review",
+    "A second schema with more required fields, so the model has less room for mistakes",
+    "A prompt line asking Claude to be extra careful with the arithmetic in totals"
+   ],
+   "answer": 1,
+   "explanation": "A schema guarantees shape, not truth. Validate the business rules in code, and route failures to a retry or to human review.",
+   "distractors": [
+    "Valid JSON can still hold wrong values. That's exactly the 2% here.",
+    null,
+    "More fields constrain shape, not arithmetic correctness.",
+    "Exhortation doesn't verify anything. Code checks are deterministic."
+   ],
+   "elective": true,
+   "block": "D7"
+  }
+ ]
+}
